@@ -1,0 +1,1685 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100D18">
+  <meta name="description" content="Ananthika Kumar — AI Automation Developer building intelligent n8n workflows, AI agents and API integrations.">
+  <title>Ananthika Kumar | AI Automation Developer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #100D18;
+      --surface: #181321;
+      --surface-2: #21182E;
+      --surface-3: #2B1D3B;
+      --accent: #C084FC;
+      --accent-2: #A855F7;
+      --text: #F7F0FF;
+      --muted: #B9AFC7;
+      --line: rgba(192,132,252,.19);
+      --glow: rgba(192,132,252,.18);
+      --max: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse at 78% 7%, rgba(124,58,237,.17), transparent 32%),
+        radial-gradient(ellipse at 5% 40%, rgba(192,132,252,.08), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Manrope", sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(var(--max), calc(100% - 44px));
+      margin: auto;
+    }
+
+    .mono, .eyebrow, .tag, .nav-links a {
+      font-family: "DM Mono", monospace;
+    }
+
+    .mono, .eyebrow {
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: .72rem;
+      font-weight: 500;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .gradient-text {
+      background: linear-gradient(100deg, #F7F0FF 8%, #D8B4FE 52%, #A855F7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .section {
+      padding: 108px 0;
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 42px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2rem, 4vw, 3.15rem);
+      line-height: 1.12;
+      letter-spacing: -.055em;
+      margin: 13px 0;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 620px;
+    }
+
+    /* NAVIGATION */
+
+    .topbar {
+      position: fixed;
+      z-index: 20;
+      inset: 0 0 auto;
+      background: rgba(16,13,24,.78);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      transition: background .35s ease, box-shadow .35s ease;
+    }
+
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-size: 1.03rem;
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 27px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #C8BDD4;
+      font-size: .72rem;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-cta {
+      border: 1px solid var(--line);
+      padding: 10px 15px;
+      border-radius: 999px;
+      color: var(--text) !important;
+    }
+
+    .menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 8px 11px;
+      border-radius: 10px;
+    }
+
+    .topbar.scrolled {
+      background: rgba(16,13,24,.94);
+      box-shadow: 0 12px 35px rgba(0,0,0,.2);
+    }
+
+    .topbar::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: var(--scroll-progress, 0%);
+      height: 2px;
+      background: linear-gradient(90deg, #A855F7, #E9D5FF, #A855F7);
+      box-shadow: 0 0 12px rgba(192,132,252,.7);
+    }
+
+    /* HERO SECTION */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 140px 0 75px;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .availability {
+      display: inline-flex;
+      gap: 9px;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: rgba(33,24,46,.65);
+      border-radius: 999px;
+      padding: 8px 13px;
+      color: #D9C9E8;
+      font: .68rem "DM Mono", monospace;
+      margin-bottom: 25px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: #86EFAC;
+      border-radius: 50%;
+      box-shadow: 0 0 12px #86EFAC;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 6.7vw, 5.9rem);
+      line-height: .99;
+      letter-spacing: -.075em;
+      max-width: 760px;
+    }
+
+    .hero-copy {
+      color: var(--muted);
+      font-size: 1.04rem;
+      max-width: 570px;
+      margin: 25px 0 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 19px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: .86rem;
+      transition: transform .2s, box-shadow .2s, background .2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-primary {
+      color: #1A1023;
+      background: linear-gradient(120deg, #D8B4FE, #A855F7);
+      box-shadow: 0 12px 35px rgba(168,85,247,.22);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.025);
+      color: var(--text);
+    }
+
+    .btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.22) 48%, transparent 70%);
+      transform: translateX(-130%);
+      transition: transform .65s ease;
+    }
+
+    .btn:hover::after {
+      transform: translateX(130%);
+    }
+
+    .hero-note {
+      margin-top: 32px;
+      color: #8F849D;
+      font: .68rem "DM Mono", monospace;
+    }
+
+    /* PROFILE IMAGE — FULL IMAGE WITHOUT FRAME */
+
+    .hero-photo-wrap {
+      position: relative;
+      min-height: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      isolation: isolate;
+      overflow: visible;
+      width: 100%;
+    }
+
+    .hero-photo-frame {
+      position: relative;
+      width: min(100%, 440px);
+      height: auto;
+      min-height: 0;
+      padding: 0;
+      margin: 0;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 560px;
+      object-fit: contain;
+      object-position: center top;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      filter: drop-shadow(0 18px 35px rgba(0,0,0,.22));
+      animation: portrait-float 7s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .hero-photo-glow,
+    .photo-caption,
+    .photo-float {
+      display: none;
+    }
+
+    @keyframes portrait-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* METRICS */
+
+    .metrics {
+      border-top: 1px solid rgba(255,255,255,.07);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      background: rgba(255,255,255,.015);
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+    }
+
+    .metric {
+      padding: 27px 18px;
+      border-right: 1px solid rgba(255,255,255,.07);
+    }
+
+    .metric:last-child {
+      border: 0;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.45rem;
+      letter-spacing: -.04em;
+      color: #D8B4FE;
+    }
+
+    .metric span {
+      color: #9F93AC;
+      font: .65rem "DM Mono", monospace;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      align-items: start;
+      width: 100%;
+    }
+
+    .about-content {
+      width: 100%;
+      max-width: 1080px;
+      min-width: 0;
+      margin-inline: auto;
+    }
+
+    .about-content h3 {
+      font-size: clamp(1.5rem,3vw,2.15rem);
+      letter-spacing: -.045em;
+      line-height: 1.3;
+      margin-bottom: 18px;
+      max-width: 100%;
+    }
+
+    .about-content p {
+      color: var(--muted);
+      width: 100%;
+      max-width: 100%;
+      line-height: 1.9;
+      margin-bottom: 20px;
+      overflow-wrap: break-word;
+    }
+
+    .about-content .tag-list {
+      margin-top: 26px;
+    }
+
+    .inline-highlight {
+      color: #D8B4FE;
+      font-weight: 800;
+    }
+
+    /* SKILLS */
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 14px;
+    }
+
+    .skill-card {
+      padding: 22px;
+      background: linear-gradient(145deg, rgba(33,24,46,.88), rgba(24,19,33,.9));
+      border: 1px solid rgba(192,132,252,.14);
+      border-radius: 16px;
+      transition: transform .35s, border .35s, box-shadow .35s;
+    }
+
+    .skill-symbol {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: rgba(192,132,252,.13);
+      color: #D8B4FE;
+      font-size: 1.05rem;
+      margin-bottom: 15px;
+      transition: transform .35s, background .35s;
+    }
+
+    .skill-card h3 {
+      font-size: .93rem;
+      margin-bottom: 7px;
+    }
+
+    .skill-card p {
+      color: #A99DB6;
+      font-size: .76rem;
+    }
+
+    /* PROJECTS */
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 18px;
+    }
+
+    .project-card {
+      background: linear-gradient(145deg, rgba(33,24,46,.92), rgba(21,16,29,.96));
+      border: 1px solid rgba(192,132,252,.15);
+      border-radius: 19px;
+      padding: 25px;
+      transition: transform .35s,border .35s,box-shadow .35s;
+      display: flex;
+      flex-direction: column;
+      min-height: 310px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .project-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(192,132,252,.14);
+      color: #D8B4FE;
+      font-size: 1.2rem;
+      transition: transform .35s, background .35s;
+    }
+
+    .project-card h3 {
+      font-size: 1.15rem;
+      letter-spacing: -.025em;
+      margin-bottom: 9px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: .83rem;
+      margin-bottom: 18px;
+    }
+
+    .tag-list {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .tag {
+      font-size: .61rem;
+      color: #DCC7F0;
+      background: rgba(192,132,252,.09);
+      border: 1px solid rgba(192,132,252,.16);
+      border-radius: 999px;
+      padding: 6px 9px;
+    }
+
+    .project-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 15px;
+      border-top: 1px solid rgba(255,255,255,.07);
+      font-size: .7rem;
+    }
+
+    .project-footer a {
+      color: #D8B4FE;
+      font-family: "DM Mono", monospace;
+    }
+
+    .project-footer a:hover {
+      color: white;
+    }
+
+    .project-note {
+      color: #877A93;
+      font-size: .72rem;
+      margin-top: 20px;
+    }
+
+    /* EXPERIENCE */
+
+    .project-top p {
+      margin-bottom: 0;
+    }
+
+    /* PROCESS */
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 12px;
+    }
+
+    .process-step {
+      border: 1px solid var(--line);
+      background: rgba(33,24,46,.58);
+      padding: 20px;
+      border-radius: 15px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .35s,border-color .35s,box-shadow .35s;
+    }
+
+    .process-step .num {
+      color: #A855F7;
+      font: .72rem "DM Mono", monospace;
+    }
+
+    .process-step h3 {
+      margin: 12px 0 6px;
+      font-size: .9rem;
+    }
+
+    .process-step p {
+      color: var(--muted);
+      font-size: .75rem;
+    }
+
+    /* CONTACT */
+
+    .contact-box {
+      background:
+        radial-gradient(ellipse at 90% 0%, rgba(168,85,247,.22), transparent 40%),
+        linear-gradient(135deg,#21182E,#15101D);
+      border: 1px solid rgba(192,132,252,.25);
+      border-radius: 24px;
+      padding: clamp(28px,5vw,55px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .contact-box h2 {
+      font-size: clamp(2rem,4vw,3.1rem);
+      letter-spacing: -.055em;
+      line-height: 1.1;
+      margin: 12px 0;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      max-width: 560px;
+    }
+
+    .contact-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 27px 0;
+      border-top: 1px solid rgba(255,255,255,.07);
+      color: #897D95;
+      font-size: .72rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* ANIMATIONS */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      filter: blur(5px);
+      transition:
+        opacity .75s cubic-bezier(.22,1,.36,1),
+        transform .75s cubic-bezier(.22,1,.36,1),
+        filter .75s cubic-bezier(.22,1,.36,1);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .skill-card::before,
+    .project-card::before,
+    .process-step::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        360px circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+        rgba(192,132,252,.14), transparent 42%
+      );
+      transition: opacity .3s ease;
+    }
+
+    .skill-card:hover,
+    .project-card:hover,
+    .process-step:hover {
+      transform: translateY(-7px) scale(1.012);
+      border-color: rgba(192,132,252,.52);
+      box-shadow: 0 18px 45px rgba(0,0,0,.22), 0 0 28px rgba(168,85,247,.08);
+    }
+
+    .skill-card:hover::before,
+    .project-card:hover::before,
+    .process-step:hover::before {
+      opacity: 1;
+    }
+
+    .project-card:hover .project-icon,
+    .skill-card:hover .skill-symbol {
+      transform: translateY(-3px) rotate(-7deg) scale(1.08);
+      background: rgba(192,132,252,.22);
+    }
+
+    .nav-links a:not(.nav-cta) {
+      position: relative;
+    }
+
+    .nav-links a:not(.nav-cta)::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -7px;
+      width: 100%;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform .3s ease;
+    }
+
+    .nav-links a:not(.nav-cta):hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    /* TABLET */
+
+    @media (max-width: 850px) {
+      .hero {
+        min-height: auto;
+        padding: 125px 0 65px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .hero-photo-wrap {
+        min-height: auto;
+      }
+
+      .hero-photo-frame {
+        width: min(100%, 440px);
+      }
+
+      .hero-photo {
+        width: 100%;
+        max-height: 560px;
+      }
+
+      .about-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .about-content {
+        max-width: 100%;
+      }
+
+      .skill-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .process {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .contact-box {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 620px) {
+      .container {
+        width: min(var(--max), calc(100% - 30px));
+      }
+
+      .nav {
+        height: 68px;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 15px;
+        right: 15px;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: rgba(24,19,33,.98);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 17px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        font-size: .8rem;
+      }
+
+      .section {
+        padding: 78px 0;
+      }
+
+      .about-content p {
+        font-size: .96rem;
+        line-height: 1.85;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 115px 0 55px;
+      }
+
+      h1 {
+        font-size: clamp(2.8rem, 15vw, 4.3rem);
+      }
+
+      .hero-copy {
+        font-size: .92rem;
+      }
+
+      .hero-photo-wrap {
+        min-height: auto;
+      }
+
+      .hero-photo-frame {
+        width: min(100%, 380px);
+      }
+
+      .hero-photo {
+        width: 100%;
+        height: auto;
+        max-height: 500px;
+        object-fit: contain;
+        object-position: center top;
+      }
+
+      .metric-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .metric:nth-child(2) {
+        border-right: 0;
+      }
+
+      .metric:nth-child(-n+2) {
+        border-bottom: 1px solid rgba(255,255,255,.07);
+      }
+
+      .skill-grid,
+      .project-grid,
+      .process {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card {
+        min-height: 275px;
+      }
+
+      .contact-actions {
+        width: 100%;
+      }
+
+      .contact-actions .btn {
+        flex: 1;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+
+      .hero-photo {
+        animation: none !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        filter: none;
+      }
+
+      .skill-card:hover,
+      .project-card:hover,
+      .process-step:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <header class="topbar">
+    <nav class="nav container">
+      <a class="brand" href="#home">ANANTHIKA<span>.</span></a>
+
+      <button class="menu-btn" id="menuBtn"
+        aria-label="Toggle navigation"
+        aria-expanded="false">☰</button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#about">ABOUT</a>
+        <a href="#skills">SKILLS</a>
+        <a href="#experience">EXPERIENCE</a>
+        <a href="#projects">PROJECTS</a>
+        <a href="#education">EDUCATION</a>
+        <a class="nav-cta" href="#contact">LET'S CONNECT ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+
+        <div class="reveal">
+
+          <div class="availability">
+            <span class="dot"></span>
+            OPEN TO AI AUTOMATION INTERNSHIPS
+          </div>
+
+          <p class="eyebrow">
+            AI AUTOMATION DEVELOPER · N8N WORKFLOW BUILDER
+          </p>
+
+          <h1>
+            Turning ideas into
+            <span class="gradient-text">intelligent</span>
+            automation.
+          </h1>
+
+          <p class="hero-copy">
+            I am Ananthika K, an aspiring AI Automation Developer
+            building practical n8n workflows, AI agents and API
+            integrations that simplify repetitive tasks and improve
+            business processes.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">
+              Explore my projects <span>↗</span>
+            </a>
+
+            <a class="btn btn-secondary" href="#contact">
+              Get in touch
+            </a>
+          </div>
+
+          <p class="hero-note">
+            N8N · AI AGENTS · API INTEGRATION · JAVASCRIPT
+          </p>
+
+        </div>
+
+        <!-- FULL PROFILE PHOTO -->
+
+        <div class="hero-photo-wrap reveal"
+          aria-label="Ananthika Kumar profile photo">
+
+          <div class="hero-photo-frame">
+            <img
+              src="image/anan.png"
+              alt="Ananthika Kumar"
+              class="hero-photo"
+            >
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- METRICS -->
+
+    <div class="metrics">
+      <div class="container metric-grid">
+
+        <div class="metric">
+          <strong>07+</strong>
+          <span>Automation projects</span>
+        </div>
+
+        <div class="metric">
+          <strong>n8n</strong>
+          <span>Workflow automation</span>
+        </div>
+
+        <div class="metric">
+          <strong>API</strong>
+          <span>Tool integration</span>
+        </div>
+
+        <div class="metric">
+          <strong>AI</strong>
+          <span>Agent workflows</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+
+    <section class="section" id="about">
+      <div class="container">
+
+        <div class="section-head reveal">
+          <p class="eyebrow">01 / ABOUT ME</p>
+          <h2>
+            Curious about AI.<br>
+            <span class="gradient-text">Focused on automation.</span>
+          </h2>
+          <p>A little about the person behind the workflows.</p>
+        </div>
+
+        <div class="about-grid">
+
+          <div class="about-content reveal">
+
+            <h3>
+              I build practical automations that help people
+              and teams work smarter.
+            </h3>
+
+            <p>
+              I am pursuing B.E. Computer Science and Design at
+              Erode Sengunthar Engineering College (2024–2028).
+              I am interested in
+              <span class="inline-highlight">
+                AI automation, workflow engineering and intelligent agents
+              </span>.
+              I enjoy connecting applications, APIs and AI services
+              to turn repetitive tasks into structured workflows.
+            </p>
+
+            <p>
+              Using <span class="inline-highlight">n8n</span>,
+              I have built automations for HR resume screening,
+              email management, job discovery, voice generation,
+              birthday notifications and staff communication.
+              I focus on clear logic, useful validation, reliable
+              data flow and practical outcomes.
+            </p>
+
+            <p>
+              I'm continuously learning and looking for opportunities
+              to contribute to real-world AI and automation projects.
+            </p>
+
+            <div class="tag-list">
+              <span class="tag">PROBLEM SOLVING</span>
+              <span class="tag">WORKFLOW DESIGN</span>
+              <span class="tag">CONTINUOUS LEARNING</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+
+    <section class="section" id="skills"
+      style="background:rgba(255,255,255,.012);
+      border-top:1px solid rgba(255,255,255,.045);
+      border-bottom:1px solid rgba(255,255,255,.045)">
+
+      <div class="container">
+
+        <div class="section-head reveal">
+          <p class="eyebrow">02 / TOOLKIT</p>
+          <h2>
+            Tools I use to
+            <span class="gradient-text">make things happen.</span>
+          </h2>
+          <p>
+            A growing toolkit for building connected,
+            intelligent automation systems.
+          </p>
+        </div>
+
+        <div class="skill-grid">
+
+          <article class="skill-card reveal">
+            <div class="skill-symbol">⌘</div>
+            <h3>n8n Automation</h3>
+            <p>Triggers, nodes, workflow logic, branching,
+              scheduling and error-aware automation.</p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-symbol">✧</div>
+            <h3>AI & LLM Integration</h3>
+            <p>AI-powered processing, prompt design and
+              connecting language models to workflows.</p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-symbol">⇄</div>
+            <h3>REST APIs</h3>
+            <p>HTTP requests, API authentication,
+              JSON payloads and application integrations.</p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-symbol">{ }</div>
+            <h3>JavaScript & JSON</h3>
+            <p>Data transformation, conditional logic,
+              expressions and structured data handling.</p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-symbol">◉</div>
+            <h3>Webhooks & Events</h3>
+            <p>Event-driven workflows, webhook endpoints
+              and trigger-based processing.</p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-symbol">▤</div>
+            <h3>Productivity Integrations</h3>
+            <p>Gmail, spreadsheets, document handling
+              and automated notifications.</p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-symbol">☕</div>
+            <h3>Programming & Data</h3>
+            <p>Java, JavaScript, SQL, JSON,
+              data transformation and conditional logic.</p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-symbol">◈</div>
+            <h3>Tools & Platforms</h3>
+            <p>Docker, Git, GitHub, MySQL
+              and self-hosted n8n.</p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-symbol">✉</div>
+            <h3>API & Integrations</h3>
+            <p>REST APIs, HTTP Request, authentication,
+              Gmail and ElevenLabs API integration.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+
+    <section class="section" id="experience"
+      style="background:rgba(255,255,255,.012);
+      border-top:1px solid rgba(255,255,255,.045)">
+
+      <div class="container">
+
+        <div class="section-head reveal">
+          <p class="eyebrow">03 / EXPERIENCE</p>
+          <h2>
+            Learning by
+            <span class="gradient-text">building.</span>
+          </h2>
+          <p>
+            Hands-on experience applying automation
+            and AI concepts to practical workflows.
+          </p>
+        </div>
+
+        <article class="project-card reveal" style="min-height:0">
+
+          <div class="project-top">
+
+            <div>
+              <h3>QuantumQLabs</h3>
+              <p class="muted" style="margin:3px 0 0">
+                Agentic AI Intern · Internship · 2026 – Present
+              </p>
+            </div>
+
+            <span class="tag">INTERNSHIP</span>
+
+          </div>
+
+          <p>
+            Working on Agentic AI concepts and developing
+            intelligent AI-driven solutions. Exploring autonomous
+            agents, LLM integration, multi-step task execution,
+            tool calling, agent orchestration and context-aware
+            AI interactions.
+          </p>
+
+        </article>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+
+    <section class="section" id="education">
+      <div class="container">
+
+        <div class="section-head reveal">
+          <p class="eyebrow">04 / EDUCATION</p>
+          <h2>
+            Academic
+            <span class="gradient-text">background.</span>
+          </h2>
+        </div>
+
+        <div class="skill-grid">
+
+          <article class="skill-card reveal">
+            <div class="skill-symbol">01</div>
+            <h3>Erode Sengunthar Engineering College, Erode</h3>
+            <p>
+              B.E. Computer Science and Design<br>
+              2024 – 2028 · CGPA: 8.35 / 10
+            </p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-symbol">02</div>
+            <h3>
+              Government Girls Higher Secondary School,
+              Avinashi, Tirupur
+            </h3>
+            <p>
+              HSC (Class XII)<br>
+              2023 – 2024 · 72%
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+
+    <section class="section" id="certifications"
+      style="background:rgba(255,255,255,.012);
+      border-top:1px solid rgba(255,255,255,.045)">
+
+      <div class="container">
+
+        <div class="section-head reveal">
+          <p class="eyebrow">05 / CERTIFICATIONS & ACHIEVEMENTS</p>
+          <h2>
+            Milestones and
+            <span class="gradient-text">recognition.</span>
+          </h2>
+        </div>
+
+        <div class="skill-grid">
+
+          <article class="skill-card reveal">
+            <div class="skill-symbol">✓</div>
+            <h3>HackerRank · Java</h3>
+            <p>Java Programming Certificate.</p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-symbol">✓</div>
+            <h3>HackerRank · SQL</h3>
+            <p>
+              SQL Programming Certificate and
+              SQL (Intermediate) Certificate.
+            </p>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-symbol">★</div>
+            <h3>Ideathon · 3rd Prize</h3>
+            <p>
+              Erode Sengunthar Engineering College · May 2025.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section class="section" id="projects">
+      <div class="container">
+
+        <div class="section-head reveal">
+          <p class="eyebrow">06 / SELECTED WORK</p>
+          <h2>
+            Automation projects with
+            <span class="gradient-text">real-world intent.</span>
+          </h2>
+          <p>
+            Explore selected workflows built to simplify everyday
+            tasks through automation and AI integration.
+          </p>
+        </div>
+
+        <div class="project-grid">
+
+          <article class="project-card reveal">
+            <div class="project-top">
+              <div class="project-icon">⌕</div>
+              <span class="tag">N8N · JAVASCRIPT · REST API</span>
+            </div>
+            <h3>AI-Powered Job Intelligence Agent</h3>
+            <p>
+              Collects job and internship listings, then applies
+              JavaScript-based filters for role, location and
+              eligibility to surface relevant opportunities.
+            </p>
+            <div class="project-footer">
+              <span class="muted">Job discovery · Data filtering</span>
+              <a href="https://github.com/ananthikakumar/AI-Job-Data-Collection-Agent"
+                target="_blank" rel="noreferrer">VIEW PROJECT ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-top">
+              <div class="project-icon">▣</div>
+              <span class="tag">N8N · AI/LLM · GMAIL</span>
+            </div>
+            <h3>AI Resume Screening Agent</h3>
+            <p>
+              Automates HR application handling with attachment
+              and file-type validation, duplicate detection,
+              candidate notifications and Google Sheets tracking.
+            </p>
+            <div class="project-footer">
+              <span class="muted">Recruitment workflow · Validation</span>
+              <a href="https://github.com/ananthikakumar/AI-Resume-Screening-Agent"
+                target="_blank" rel="noreferrer">VIEW PROJECT ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-top">
+              <div class="project-icon">✉</div>
+              <span class="tag">N8N · GMAIL</span>
+            </div>
+            <h3>AI Email Assistant Agent</h3>
+            <p>
+              Monitors incoming emails, identifies promotional
+              messages and creates email drafts automatically
+              based on configured workflow conditions.
+            </p>
+            <div class="project-footer">
+              <span class="muted">Email automation · Draft handling</span>
+              <a href="https://github.com/ananthikakumar/AI-Email-Assistant-Agent"
+                target="_blank" rel="noreferrer">VIEW PROJECT ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-top">
+              <div class="project-icon">♫</div>
+              <span class="tag">N8N · ELEVENLABS · WEBHOOKS</span>
+            </div>
+            <h3>AI Voice Generation Agent</h3>
+            <p>
+              Connects webhook input and ElevenLabs Text-to-Speech
+              API to generate audio, handle the response and
+              provide downloadable voice output.
+            </p>
+            <div class="project-footer">
+              <span class="muted">Text-to-speech · API integration</span>
+              <a href="https://github.com/ananthikakumar/AI-Voice-Generation-Agent"
+                target="_blank" rel="noreferrer">VIEW PROJECT ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-top">
+              <div class="project-icon">♧</div>
+              <span class="tag">N8N · SCHEDULED EMAIL</span>
+            </div>
+            <h3>AI Birthday Email Automation</h3>
+            <p>
+              Automates birthday email delivery using scheduled
+              workflow execution and stored recipient details,
+              reducing the need for manual reminders.
+            </p>
+            <div class="project-footer">
+              <span class="muted">Scheduled automation · Email</span>
+              <a href="https://github.com/ananthikakumar/AI-Birthday-Email-Automation"
+                target="_blank" rel="noreferrer">VIEW PROJECT ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-top">
+              <div class="project-icon">▤</div>
+              <span class="tag">N8N · GMAIL · GOOGLE SHEETS</span>
+            </div>
+            <h3>ESEC Staff Mail Portal</h3>
+            <p>
+              Organizes staff email communication through an
+              automated portal with department, year and
+              section-based filtering and connected Google
+              Workspace tools.
+            </p>
+            <div class="project-footer">
+              <span class="muted">Staff communication · Workflow</span>
+              <a href="https://github.com/ananthikakumar/ESEC-Staff-Mail-Portal"
+                target="_blank" rel="noreferrer">VIEW PROJECT ↗</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-top">
+              <div class="project-icon">◎</div>
+              <span class="tag">WEB APP · FEEDBACK</span>
+            </div>
+            <h3>Anonymous Feedback System</h3>
+            <p>
+              A feedback platform designed to let users submit
+              responses anonymously, supporting open and
+              comfortable feedback collection.
+            </p>
+            <div class="project-footer">
+              <span class="muted">Web application · User feedback</span>
+              <a href="https://github.com/ananthikakumar/anonymous-feedback-system"
+                target="_blank" rel="noreferrer">VIEW PROJECT ↗</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK PROCESS -->
+
+    <section class="section" id="process"
+      style="background:rgba(255,255,255,.012);
+      border-top:1px solid rgba(255,255,255,.045)">
+
+      <div class="container">
+
+        <div class="section-head reveal">
+          <p class="eyebrow">07 / HOW I BUILD</p>
+          <h2>
+            From repetitive task to
+            <span class="gradient-text">automated workflow.</span>
+          </h2>
+          <p>
+            A simple process I follow when designing an automation.
+          </p>
+        </div>
+
+        <div class="process">
+
+          <article class="process-step reveal">
+            <span class="num">STEP 01</span>
+            <h3>Understand</h3>
+            <p>
+              Identify the task, user need, inputs and expected outcome.
+            </p>
+          </article>
+
+          <article class="process-step reveal">
+            <span class="num">STEP 02</span>
+            <h3>Design</h3>
+            <p>
+              Map triggers, conditions, integrations and workflow branches.
+            </p>
+          </article>
+
+          <article class="process-step reveal">
+            <span class="num">STEP 03</span>
+            <h3>Integrate</h3>
+            <p>
+              Connect APIs, AI services and the tools needed for each action.
+            </p>
+          </article>
+
+          <article class="process-step reveal">
+            <span class="num">STEP 04</span>
+            <h3>Test & Improve</h3>
+            <p>
+              Validate data, test edge cases and refine the automation.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="section" id="contact">
+      <div class="container">
+
+        <div class="contact-box reveal">
+
+          <div>
+            <p class="eyebrow">08 / LET'S CONNECT</p>
+
+            <h2>
+              Have an idea?<br>
+              <span class="gradient-text">Let's automate it.</span>
+            </h2>
+
+            <p>
+              I'm open to AI automation internships,
+              collaborative projects and opportunities
+              to learn by building useful solutions.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+
+            <a class="btn btn-primary"
+              href="https://github.com/ananthikakumar"
+              target="_blank" rel="noopener">
+              GitHub ↗
+            </a>
+
+            <a class="btn btn-secondary"
+              href="https://www.linkedin.com/"
+              target="_blank" rel="noopener">
+              LinkedIn ↗
+            </a>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <div class="container footer-inner">
+
+      <span>
+        © <span id="year"></span>
+        Ananthika Kumar. Built with curiosity and automation.
+      </span>
+
+      <span class="mono">
+        DESIGNED IN ROYAL VIOLET ✦
+      </span>
+
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+
+      menuBtn.setAttribute(
+        'aria-expanded',
+        String(isOpen)
+      );
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
+
+    // Scroll reveal with stagger animation.
+    const revealItems = document.querySelectorAll('.reveal');
+
+    revealItems.forEach(el => {
+      const siblingIndex = Array.from(el.parentElement.children).indexOf(el);
+      el.style.setProperty(
+        '--reveal-delay',
+        `${Math.min(siblingIndex * 85, 340)}ms`
+      );
+    });
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.14,
+        rootMargin: '0px 0px -35px 0px'
+      });
+
+      revealItems.forEach(el => observer.observe(el));
+    } else {
+      revealItems.forEach(el => el.classList.add('visible'));
+    }
+
+    // Reading progress and navbar animation.
+    const topbar = document.querySelector('.topbar');
+    let scrollTicking = false;
+
+    window.addEventListener('scroll', () => {
+      if (scrollTicking) return;
+
+      scrollTicking = true;
+
+      window.requestAnimationFrame(() => {
+        const scrollable =
+          document.documentElement.scrollHeight - window.innerHeight;
+
+        const progress = scrollable > 0
+          ? (window.scrollY / scrollable) * 100
+          : 0;
+
+        topbar.style.setProperty('--scroll-progress', `${progress}%`);
+        topbar.classList.toggle('scrolled', window.scrollY > 24);
+
+        scrollTicking = false;
+      });
+    }, { passive: true });
+
+    // Pointer spotlight on cards.
+    document.querySelectorAll(
+      '.skill-card, .project-card, .process-step'
+    ).forEach(card => {
+      card.addEventListener('pointermove', event => {
+        const rect = card.getBoundingClientRect();
+
+        card.style.setProperty(
+          '--pointer-x',
+          `${event.clientX - rect.left}px`
+        );
+
+        card.style.setProperty(
+          '--pointer-y',
+          `${event.clientY - rect.top}px`
+        );
+      });
+    });
+  </script>
+
+</body>
+</html>
